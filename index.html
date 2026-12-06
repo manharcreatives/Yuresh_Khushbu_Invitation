@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<title>યુરેશ ખુશ્બુ શુભ વિવાહ</title>
+<link href="https://fonts.googleapis.com/css2?family=Rasa:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Royal navy + gold, one theme end to end. Sizes use cqw (1% of the phone width) so the card scales like the video. */
+:root{--navy:#0a1030;--gold:#d9b45a;--gold2:#f3e2b3;--cream:#f6ecd6;--disp:'Rasa','Noto Serif Gujarati',serif;--ser:'Noto Serif Gujarati',serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05081c;color:var(--cream);font-family:var(--ser);font-weight:500;}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#phone{position:relative;margin:0 auto;height:100%;width:min(100vw,calc(100svh*.58));overflow:hidden;background:var(--navy);container-type:inline-size;box-shadow:0 0 80px #000}
+.g{background:linear-gradient(100deg,transparent 40%,rgba(255,250,225,.85) 50%,transparent 60%) 0 0/250% 100% no-repeat,linear-gradient(180deg,#f8e7b0,#d9b45a 45%,#b8892e 75%,#8f6a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shim{from{background-position:160% 0,0 0}to{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#scroll{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#scroll::-webkit-scrollbar{display:none}
+.pg{position:relative;isolation:isolate;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9cqw;gap:2.6cqw}
+.pg{contain:layout paint}
+.pg::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover;z-index:-2;transform:scale(1.03) translateZ(0);transition:transform 12s linear;will-change:transform}
+.pg.in::before{transform:scale(1.1) translateZ(0)}
+.pg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,8,28,var(--d1,.15)),rgba(4,8,28,var(--d2,.35)));z-index:-1}
+.rv{opacity:0;transform:translate3d(0,4cqw,0);transition:opacity .7s ease-out,transform .9s cubic-bezier(.22,.8,.22,1);transition-delay:calc(var(--i,0)*.12s);will-change:opacity,transform}
+.in .rv{opacity:1;transform:translate3d(0,0,0)}
+.orn{width:24cqw;height:3cqw;background:radial-gradient(circle at 50% 50%,var(--gold) 0 .9cqw,transparent 1cqw) center/3cqw 3cqw no-repeat,linear-gradient(90deg,transparent,var(--gold) 30%,transparent 40%) left/50% 1px no-repeat,linear-gradient(90deg,transparent 60%,var(--gold) 70%,transparent) right/50% 1px no-repeat}
+.lbl{font-size:var(--t4);font-weight:600;color:var(--gold2);text-shadow:0 .3cqw 2cqw rgba(0,0,0,.8)}
+.tiny{font-weight:500;font-size:var(--t4);line-height:1.75;color:var(--cream);text-shadow:0 .2cqw 1.5cqw #000}
+.h1{font-family:var(--disp);font-weight:500;font-size:var(--t2);line-height:1.25}
+.plate{background:rgba(6,10,36,.7);border:.2cqw solid rgba(217,180,90,.7);border-radius:2cqw;padding:1.8cqw 4cqw;}
+.hint{font-size:2.8cqw;color:var(--gold2);animation:pls 1.6s ease-in-out infinite}
+@keyframes pls{50%{opacity:.45}}
+/* ---- gate ---- */
+#gate{position:absolute;inset:0;z-index:50;overflow:hidden;background:#05081c}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:url(assets/bg-navy-arch.jpg) no-repeat;background-size:200% 100%;transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0;background-position:left}.door.r{right:0;background-position:right}
+.door.l::after,.door.r::after{content:"";position:absolute;top:0;bottom:0;width:.8cqw;background:linear-gradient(#fff2b0,#d9a62a,#fff2b0)}
+.door.l::after{right:0}.door.r::after{left:0}
+#gate.open .l{transform:translateX(-102%)}#gate.open .r{transform:translateX(102%)}
+#gate .core{position:absolute;inset:0;transition:opacity .7s}
+#gate .core>*{position:absolute;left:0;right:0;text-align:center}
+#gate.open .core{opacity:0}
+.rays{position:absolute;left:50%;top:50%;width:200cqw;height:200cqw;margin:-100cqw 0 0 -100cqw;-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);pointer-events:none}.rays i{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,rgba(255,225,140,.16) 0 4deg,transparent 4deg 10deg);animation:spin 80s linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+#medw{left:50%!important;right:auto!important;top:30%;width:32cqw;height:41.5cqw;margin:-20.75cqw 0 0 -16cqw;will-change:transform;transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.3,1);transition-duration:0s}
+#gt{top:12%}#gn{top:67%}#shl{top:72%}#snd{top:93%}
+#tap.hide,#snd.hide,#gt.hide{opacity:0;pointer-events:none}#tap,#snd,#gt{transition:opacity .6s}
+#med{position:relative;width:100%;height:100%;border-radius:50%;border:1.2cqw solid #e9b43a;box-shadow:0 0 0 1cqw #2a1a05,0 0 0 1.8cqw #ffd45c,0 0 14cqw rgba(255,190,70,.8);overflow:hidden;background:#000;animation:brth 3s ease-in-out infinite;will-change:transform}
+#med img{width:100%;height:100%;object-fit:cover}
+@keyframes brth{50%{transform:scale(1.04)}}
+#tap{left:50%!important;right:auto!important;top:85%;transform:translateX(-50%);width:max-content;padding:2.2cqw 6.5cqw;border-radius:99cqw;border:.4cqw solid var(--gold);background:rgba(8,14,46,.7);font-family:var(--disp);font-weight:600;font-size:4.4cqw;color:var(--gold);box-shadow:0 0 4cqw rgba(217,180,90,.35)}
+#tap::after{content:"";position:absolute;inset:-.2cqw;border-radius:inherit;border:.3cqw solid rgba(217,180,90,.7);animation:ring 2s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35,1.6);opacity:0}}
+#shl{min-height:15cqw;font-size:3.7cqw;line-height:1.7;color:#fff1c4;text-shadow:0 .2cqw 2cqw rgba(0,0,0,.8);padding:0 6cqw}
+#shl span{opacity:0;display:inline-block;white-space:pre;margin:0 .15em;transform:translateY(1.5cqw);transition:opacity .6s,transform .6s}
+#shl span.on{opacity:1;transform:none}
+#skip{position:absolute;bottom:4cqw;right:5cqw;font-size:3.2cqw;color:rgba(255,241,184,.65);padding:2cqw;z-index:3}
+/* ---- controls ---- */
+#mus{position:absolute;top:3.5cqw;right:3.5cqw;z-index:70;width:8.6cqw;height:8.6cqw;border-radius:50%;background:rgba(8,14,46,.75);border:.3cqw solid var(--gold);display:none;align-items:center;justify-content:center;gap:.7cqw}
+#mus.show{display:flex}#mus i{width:.8cqw;height:2cqw;transform-origin:50% 50%;background:var(--gold);border-radius:1cqw;animation:eq 1s ease-in-out infinite}
+#mus i:nth-child(2){animation-delay:.2s}#mus i:nth-child(3){animation-delay:.4s}#mus i:nth-child(4){animation-delay:.1s}
+#mus.off i{animation:none;transform:scaleY(.4)}
+@keyframes eq{50%{transform:scaleY(2.2)}}
+#dots{position:absolute;right:1.6cqw;top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:2.2cqw}
+#dots.show{display:flex}#dots b{width:1.3cqw;height:1.3cqw;border-radius:50%;background:rgba(255,241,184,.4);transition:.4s}
+#dots b.on{height:5cqw;border-radius:1cqw;background:var(--gold);box-shadow:0 0 2cqw var(--gold)}
+#nx{position:absolute;left:50%;bottom:3cqw;transform:translateX(-50%);z-index:55;display:none;flex-direction:column;align-items:center;font-size:3.1cqw;color:var(--gold2);text-shadow:0 0 2cqw #000;transition:opacity .5s}
+#nx.show{display:flex}#nx.gone{opacity:0;pointer-events:none}
+#nx i{width:3.4cqw;height:3.4cqw;border-right:.5cqw solid var(--gold);border-bottom:.5cqw solid var(--gold);transform:rotate(45deg);animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(1.6cqw) rotate(45deg)}}
+/* ---- names ---- */
+.nm{font-family:var(--disp);font-weight:500;font-size:var(--t1);line-height:1.15;}
+#hrt{width:15cqw;height:15cqw;animation:hb 1.4s ease-in-out infinite;filter:drop-shadow(0 0 3cqw rgba(255,60,90,.9))}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+/* ---- arch photo ---- */
+.arch{position:relative;width:50cqw;height:60cqw;border-radius:25cqw 25cqw 1.2cqw 1.2cqw;padding:1cqw;background:linear-gradient(180deg,#f1dfa6,#c9a04a 55%,#8f6a1f);box-shadow:0 2cqw 8cqw rgba(0,0,0,.6),0 0 6cqw rgba(217,180,90,.3)}
+.arch>div{position:relative;width:100%;height:100%;border-radius:24cqw 24cqw .3cqw .3cqw;overflow:hidden;background:#000}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06) translateZ(0);transition:opacity .9s ease,transform 7s linear;will-change:opacity,transform}
+.arch img.on{opacity:1;transform:scale(1) translateZ(0)}
+.cue{position:absolute;bottom:2.5cqw;left:50%;transform:translateX(-50%);font-size:3.2cqw;background:rgba(8,14,46,.7);padding:1cqw 3cqw;border-radius:9cqw;color:var(--gold2);white-space:nowrap}
+.pair{display:flex;align-items:center;gap:2cqw;font-family:var(--disp);font-weight:500;font-size:6cqw}
+/* ---- events ---- */
+#tabs{display:flex;gap:2.5cqw}
+#tabs button{font-family:var(--disp);font-weight:600;font-size:4.2cqw;padding:.8cqw 4cqw;border-radius:9cqw;border:.2cqw solid rgba(217,180,90,.6);color:var(--gold2);background:rgba(8,14,46,.6)}
+#tabs button.on{background:linear-gradient(#ead59a,#b8892e);color:#1a1205;border-color:#ead59a}
+#ev{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;margin:0 -9cqw;width:100cqw}
+#ev::-webkit-scrollbar{display:none}
+.day{flex:0 0 100cqw;min-width:0;scroll-snap-align:center;padding:0 9cqw}
+.card{background:rgba(8,14,46,.84);border:.2cqw solid rgba(217,180,90,.8);border-radius:3cqw;padding:3.4cqw 4.4cqw 2.4cqw;box-shadow:0 2cqw 8cqw rgba(0,0,0,.6),inset 0 0 0 1.2cqw rgba(8,14,46,.9),inset 0 0 0 1.4cqw rgba(255,226,140,.4)}
+.card .n{font-family:var(--disp);font-weight:600;font-size:21cqw;line-height:1;font-weight:400}
+.card .w{font-family:var(--disp);font-weight:500;font-size:3.6cqw;color:var(--gold2);margin-bottom:2cqw}
+.it{padding:1.8cqw 0;border-top:1px solid rgba(255,212,92,.3)}
+.it b{display:block;font-family:var(--disp);font-weight:600;font-size:var(--t3);color:#ffe29a;line-height:1.3}
+.it span{display:block;font-size:var(--t4);line-height:1.5;margin-top:.6cqw}
+.it em{display:block;font-style:normal;font-size:var(--t5);color:#ffd6a0;margin-top:.6cqw;line-height:1.5}
+.cal{display:inline-flex;align-items:center;gap:1cqw;margin-top:1.4cqw;font-size:2.6cqw;padding:.6cqw 2.4cqw;border-radius:9cqw;border:.3cqw solid var(--gold);color:var(--gold)}
+/* ---- stack ---- */
+#stack{position:relative;width:54cqw;height:72cqw;margin:2cqw 0}
+.sc{position:absolute;inset:0;backface-visibility:hidden;padding:1.8cqw;background:linear-gradient(180deg,#f1dfa6,#c9a04a 55%,#8f6a1f);border-radius:2cqw;box-shadow:0 3cqw 8cqw rgba(0,0,0,.7);transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .5s;will-change:transform}
+.sc img{width:100%;height:100%;object-fit:cover;border-radius:.8cqw}
+/* ---- countdown ---- */
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;width:100%}
+.cdb{background:rgba(8,14,46,.8);border:.2cqw solid rgba(217,180,90,.7);border-radius:2cqw;padding:2.6cqw 0 1.8cqw;box-shadow:0 0 4cqw rgba(255,190,60,.3)}
+.cdb b{display:block;font-family:var(--disp);font-weight:500;font-size:8cqw;line-height:1;color:var(--gold)}
+.cdb small{font-size:2.7cqw;color:var(--gold2)}
+/* ---- family ---- */
+#fam{width:100%;display:flex;flex-direction:column;gap:2cqw}
+.fm{background:rgba(8,14,46,.85);border:.2cqw solid rgba(217,180,90,.8);border-radius:2.4cqw;overflow:hidden}
+.fm button{width:100%;padding:2.4cqw 3.6cqw;font-family:var(--disp);font-weight:600;font-size:4.2cqw;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.fm button::after{content:"+";font-family:var(--ser);font-size:5cqw;transition:transform .3s}
+.fm.o button::after{transform:rotate(45deg)}
+.fm .bd{max-height:0;overflow:hidden;transition:max-height .6s ease;padding:0 4cqw}
+.fm.o .bd{max-height:120cqw}
+.fm .bd p{font-size:3.1cqw;line-height:1.5;padding:.6cqw 0}.fm .bd p.s{color:#e8d29a;font-size:2.8cqw}
+.fm .bd{padding-bottom:0}.fm.o .bd{padding-bottom:3cqw}
+/* ---- contact ---- */
+.ct{width:100%;display:flex;align-items:center;gap:3cqw;background:rgba(8,14,46,.86);border:.2cqw solid rgba(217,180,90,.8);border-radius:2.6cqw;padding:2.2cqw 3.4cqw;text-align:left}
+.ct .t{flex:1}.ct b{display:block;font-family:var(--disp);font-weight:600;font-size:4.4cqw;color:var(--gold)}
+.ct span{font-size:3.8cqw;}
+.ct a,.ct button{display:inline-flex;align-items:center;gap:1.2cqw;font-size:3.2cqw;padding:1.8cqw 3cqw;border-radius:9cqw;border:.3cqw solid var(--gold);color:var(--gold);white-space:nowrap}
+.ct a.wa{background:rgba(217,180,90,.14)}.ct a{width:8.6cqw;height:8.6cqw;padding:0;justify-content:center;border-radius:50%;font-size:3.8cqw}.ct span{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.6cqw;font-family:var(--disp);font-weight:600;font-size:3.9cqw;padding:2.1cqw 5.5cqw;border-radius:9cqw;background:linear-gradient(#ead59a,#b8892e);color:#1a1205;box-shadow:0 1cqw 4cqw rgba(0,0,0,.5);}
+.btn.o{background:rgba(8,14,46,.8);color:var(--gold);border:.4cqw solid var(--gold);box-shadow:none}
+.row{display:flex;gap:3cqw;flex-wrap:wrap;justify-content:center}
+#toast{position:absolute;left:50%;bottom:14cqw;transform:translateX(-50%) translateY(4cqw);z-index:80;background:rgba(8,14,46,.95);border:.2cqw solid var(--gold);color:var(--gold2);padding:1.6cqw 4cqw;border-radius:9cqw;font-size:3cqw;opacity:0;pointer-events:none;transition:.4s;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.dm{display:inline-block;width:1.7cqw;height:1.7cqw;background:linear-gradient(135deg,#f3e2b3,#b8892e);transform:rotate(45deg);margin:0 1cqw}
+.rg{width:10cqw;height:8.6cqw;color:var(--gold);stroke-width:1.1;animation:hb 2.4s ease-in-out infinite;will-change:transform}
+:root{--t1:12.4cqw;--t2:7.2cqw;--t3:4.5cqw;--t4:3.35cqw;--t5:2.8cqw}
+.mc{margin-top:2.4cqw;display:flex;flex-direction:column;align-items:center;gap:.4cqw;padding-top:2cqw;border-top:1px solid rgba(217,180,90,.35);width:34cqw;font-family:'Rasa',serif;color:var(--gold2)}.mc small{font-size:2.3cqw;letter-spacing:.35em;text-transform:uppercase;opacity:.7;font-weight:400}.mc b{font-size:3.3cqw;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="phone">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.6l1.4 1.9-1.4 1.9-1.4-1.9z"/></symbol>
+<symbol id="i-ring" viewBox="0 0 28 24"><circle cx="10" cy="15" r="6"/><circle cx="18" cy="15" r="6"/><path d="M14 2.2l2 2.4-2 2.4-2-2.4z"/></symbol>
+<symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5M5.3 5.3l3.5 3.5M15.2 15.2l3.5 3.5M18.7 5.3l-3.5 3.5M8.8 15.2l-3.5 3.5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5z"/><path d="M9.2 8.6c-.2 3.2 2.9 6.2 6.2 6.2l1.1-1.5-2.1-1-.9.8a5 5 0 0 1-2.3-2.3l.8-.9-1-2.1z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+<symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 3.5c2.2 3 2.2 7.5 0 11.5-2.2-4-2.2-8.5 0-11.5z"/><path d="M12 15C8.2 14.2 5.6 11.6 5 8c3.2.3 5.8 2.2 7 7zM12 15c3.8-.8 6.4-3.4 7-7-3.2.3-5.8 2.2-7 7z"/><path d="M3.5 16.5c3.5 3.5 13.5 3.5 17 0"/></symbol>
+</defs></svg>
+<div id="scroll">
+
+<!-- 1 names -->
+<section class="pg" style="--bg:url(assets/bg-navy-arch.jpg);--d1:.0;--d2:.2">
+ <div class="lbl rv" style="--i:0">સહર્ષ નિમંત્રણ</div><div class="orn rv" style="--i:1"></div>
+ <div class="nm g rv" style="--i:2">ચિ. યુરેશ</div>
+ <button id="hrt-b" class="rv" style="--i:3" aria-label="સ્પર્શ કરો"><svg class="ic rg"><use href="#i-ring"/></svg></button>
+ <div class="nm g rv" style="--i:4">ચિ. ખુશ્બુ</div>
+ <div class="h1 rv" style="--i:5;font-size:4.8cqw;color:#fff3cf">ના શુભ લગ્ન</div>
+ <div class="plate rv" style="--i:6"><div style="font-family:var(--disp);font-weight:500;font-size:4.9cqw" class="g">શુક્રવાર • ૨૯-૦૧-૨૦૨૭</div><div class="tiny" style="font-size:2.9cqw">સંવત ૨૦૮૩ ના પોષ વદ-૮</div></div>
+ <div class="hint rv" style="--i:7">સ્પર્શ કરો</div>
+</section>
+
+<!-- 2 parents + photo -->
+<section class="pg" style="--bg:url(assets/bg-fireworks-palace.jpg);--d1:.6;--d2:.68">
+ <div class="lbl rv" style="--i:0;font-family:var(--disp);font-weight:600">ગામ ગાંભુ નિવાસી</div>
+ <div class="tiny rv" style="--i:1">સ્વ. રમીલાબેન તથા શ્રી યોગેશકુમાર અર્જુનભાઈ ઓઝા ના સુપુત્ર</div>
+ <button class="arch rv" style="--i:2" id="cyc" aria-label="ફોટો બદલો"><div>
+  <img class="on" src="assets/n7.jpg" alt="યુરેશ અને ખુશ્બુ" style="object-position:50% 34%"><img src="assets/n9.jpg" alt="" style="object-position:50% 38%"><img src="assets/n8.jpg" alt="" style="object-position:50% 32%"><img src="assets/n1.jpg" alt="" style="object-position:50% 30%"><img src="assets/n5.jpg" alt="" style="object-position:50% 32%">
+  <span class="cue">સ્પર્શ કરી ફોટો બદલો</span></div></button>
+ <div class="pair g rv" style="--i:3"><span>યુરેશ</span><span class="dm"></span><span>ખુશ્બુ</span></div>
+ <div class="lbl rv" style="--i:4;font-family:var(--disp);font-weight:600">ગામ-મુડાણા નિવાસી</div>
+ <div class="tiny rv" style="--i:5">સ્વ. ભગવતીબેન તથા શ્રી અમૃતભાઈ શંકરભાઈ પ્રજાપતિ ની સુપુત્રી સાથે</div>
+ <div class="plate tiny rv" style="--i:6;font-size:3cqw">સંવત ૨૦૮૩ ના પોષ વદ-૮ ને શુક્રવાર, તા. ૨૯-૦૧-૨૦૨૭ ના રોજ લગ્ન નિર્ધાર્યા છે. આપશ્રી સહકુટુંબ પધારી નવદંપતિને આશીર્વાદ આપવા વિનંતી.</div>
+</section>
+
+<!-- 3 events -->
+<section class="pg" style="--bg:url(assets/bg-mandap-night.jpg);--d1:.4;--d2:.55">
+ <div class="h1 g rv" style="--i:0">લગ્નોત્સવ કાર્યક્રમ</div>
+ <div id="tabs" class="rv" style="--i:1"><button class="on">૨૭</button><button>૨૮</button><button>૨૯</button></div>
+ <div id="ev" class="rv" style="--i:2"></div>
+ <div class="hint rv" style="--i:3">સરકાવો અથવા તારીખ સ્પર્શ કરો</div>
+</section>
+
+<!-- 4 gallery -->
+<section class="pg" style="--bg:url(assets/bg-navy-arch.jpg);--d1:.35;--d2:.5">
+ <div class="h1 g rv" style="--i:0">શુભ મિલન</div>
+ <div id="stack" class="rv" style="--i:1"></div>
+ <div class="pair g rv" style="--i:2"><span>યુરેશ</span><span class="dm"></span><span>ખુશ્બુ</span></div>
+ <div class="hint rv" style="--i:3">ફોટો સ્પર્શ કરો, બીજો આવશે</div>
+</section>
+
+<!-- 5 countdown -->
+<section class="pg" style="--bg:url(assets/bg-fireworks-palace.jpg);--d1:.58;--d2:.64">
+ <div class="lbl rv" style="--i:0">શુભ ઘડી આવવાને હવે</div>
+ <div id="cd" class="rv" style="--i:1"></div>
+ <div class="h1 g rv" style="--i:2;font-size:var(--t3)">૨૯ જાન્યુઆરી ૨૦૨૭</div>
+ <div class="tiny rv" style="--i:3">શુક્રવાર • હસ્ત મેળાપ સવારે ૧૦-૦૬ થી ૧૧-૨૬ કલાકે</div>
+ <button class="btn rv" style="--i:4" id="boom"><svg class="ic"><use href="#i-burst"/></svg> ઉત્સવ ઉજવો</button>
+</section>
+
+<!-- 6 family -->
+<section class="pg" style="--bg:url(assets/bg-mandap-night.jpg);--d1:.6;--d2:.68">
+ <div class="h1 g rv" style="--i:0">આશીર્વાદ આપનાર સ્વજનો</div>
+ <div id="fam" class="rv" style="--i:1"></div>
+ <div class="hint rv" style="--i:2">નામ ખોલવા સ્પર્શ કરો</div>
+</section>
+
+<!-- 7 poem -->
+<section class="pg" style="--bg:url(assets/bg-navy-arch.jpg);--d1:.3;--d2:.45">
+ <div class="h1 g rv" style="--i:0">મીઠો કલરવ</div><div class="orn rv" style="--i:1"></div>
+ <div class="tiny rv" style="--i:2;font-size:3.7cqw;line-height:2">અવસર છે આનંદનો, પ્રસંગ છે મિલનનો,<br>પધારજો પ્રેમથી, માણજો ઉમંગથી,<br>ઉજવવો છે અવસર હૃદયના રંગથી<br>તો અમારા ભાઈ/કાકા/મામાના લગ્નમાં જરૂરથી આવજો.. હો.. કે..</div>
+ <div class="plate rv" style="--i:3"><div class="lbl" style="font-family:var(--disp);font-weight:600;margin-bottom:1cqw">ભુલકાઓ</div><div class="tiny" style="font-size:3cqw">મીહીર, જીયાંશ, શુભ, કાવ્યા, તક્ષ, લક્ષિત, વામીકા, નિશ્ચય, કૃષ્ણાય</div></div>
+</section>
+
+<!-- location -->
+<section class="pg" style="--bg:url(assets/bg-mandap-night.jpg);--d1:.66;--d2:.74">
+ <div class="lbl rv" style="--i:0">અવસરનું આંગણું</div><div class="orn rv" style="--i:1"></div>
+ <div class="h1 g rv" style="--i:2;font-size:var(--t3)">શ્રી યોગેશકુમાર અર્જુનભાઈ ઓઝા<br>સ્વ. રમીલાબેન યોગેશકુમાર ઓઝા</div>
+ <div class="plate tiny rv" style="--i:3;font-size:3.1cqw">ઠે. ચવેલીયા વાસ, બેંક ઓફ બરોડાની સામે, મેઈન રોડ,<br>મુ.પો. ગાંભુ, તા. બેચરાજી, જી. મહેસાણા</div>
+ <div class="tiny rv" style="--i:4;font-size:3cqw">જાન પ્રસ્થાન : શુક્રવાર સવારે ૮-૦૦ કલાકે<br>ગાંભુ થી નીકળી મુડાણા મુકામે જશે.</div>
+ <div class="row rv" style="--i:5"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gambhu+Becharaji+Mehsana+Gujarat" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> ગાંભુ નકશો</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Mudana+Gujarat" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> મુડાણા નકશો</a></div>
+</section>
+
+<!-- 8 contact -->
+<section class="pg" style="--bg:url(assets/bg-fireworks-palace.jpg);--d1:.6;--d2:.65">
+ <div class="h1 g rv" style="--i:0">સંપર્ક</div>
+ <div id="cts" style="width:100%;display:flex;flex-direction:column;gap:2.4cqw" class="rv"></div>
+  <div class="row rv" style="--i:3"><a class="btn" id="wsh" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg> WhatsApp પર મોકલો</a><button class="btn o" id="cpy">લિંક કૉપી</button></div>
+</section>
+
+<!-- 9 finale -->
+<section class="pg" style="--bg:url(assets/bg-navy-arch.jpg);--d1:.1;--d2:.3">
+ <div class="arch rv" style="--i:0;width:50cqw;height:62cqw"><div><img class="on" src="assets/n8.jpg" alt="" style="object-position:50% 32%"></div></div>
+ <div class="h1 rv" style="--i:1;font-size:var(--t3);color:var(--cream);line-height:1.5;font-weight:500">આપની ઉપસ્થિતિ જ અમારા માટે આશીર્વાદ</div>
+ <div class="pair g rv" style="--i:2;font-size:7cqw"><span>યુરેશ</span><span class="dm"></span><span>ખુશ્બુ</span></div>
+ <div class="h1 g rv" style="--i:3;font-size:var(--t3)">૨૯-૦૧-૨૦૨૭ • શુક્રવાર</div>
+ <button class="btn rv" style="--i:4" id="bless"><svg class="ic"><use href="#i-lotus"/></svg> આશીર્વાદ આપો</button>
+ <div class="lbl rv" style="--i:5;font-family:var(--disp);font-weight:500">॥ શુભ વિવાહ ॥</div>
+ <a class="mc rv" style="--i:6" href="https://manharcreatives.com" target="_blank" rel="noopener"><small>Crafted by</small><b>Manhar Creatives</b></a>
+</section>
+</div>
+
+<canvas id="fx"></canvas>
+<button id="mus" aria-label="સંગીત"><i></i><i></i><i></i><i></i></button>
+<div id="dots"></div>
+<div id="nx"><span>ઉપર સરકાવો</span><i></i></div>
+<div id="toast"></div>
+
+<div id="gate">
+ <div class="door l"></div><div class="door r"></div>
+ <div class="core">
+  <div id="gt" class="lbl" style="font-family:var(--disp);font-weight:500;font-size:4.4cqw">શુભ લગ્ન નિમંત્રણ</div>
+  <div id="medw"><div class="rays"><i></i></div><div id="med"><img src="assets/ganesh.jpg" alt="શ્રી ગણેશ"></div></div>
+  <div id="gn" class="h1 g" style="font-size:5.6cqw">॥ શ્રી ગણેશાય નમઃ ॥</div>
+  <div id="shl"></div>
+  <button id="tap">ખોલવા સ્પર્શ કરો</button>
+  <div class="hint" id="snd">સંગીત સાથે</div>
+  <button id="skip" hidden>આગળ વધો ➜</button>
+ </div>
+</div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const phone=$('#phone'),sc=$('#scroll');
+/* ---------- fireworks / sparkles ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0,dpr=Math.min(1.5,devicePixelRatio||1);
+function size(){cv.width=phone.clientWidth*dpr;cv.height=phone.clientHeight*dpr}size();addEventListener('resize',size);
+const PAL=[['#f3e2b3','#d9b45a'],['#f1c6c0','#d98f8a'],['#f6ecd6','#c9a04a'],['#e8d29a','#b8892e'],['#f3e2b3','#f1c6c0']];
+function burst(x,y,n=70,R=1,ci=Math.floor(Math.random()*5)){n=Math.round(n*.75);if(P.length>420)return;const pal=PAL[ci%5];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(2+Math.random()*5)*R*dpr*(phone.clientWidth/420);P.push({x:x*dpr,y:y*dpr,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.008+Math.random()*.01,c:Math.random()<.5?pal[0]:pal[1],s:(1+Math.random()*1.6)*dpr})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation='lighter';P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vx*=.972;p.vy=p.vy*.972+.05*dpr;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s*(.5+p.l),0,6.283);cx.fill()}cx.globalAlpha=1;raf=P.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+const W=()=>phone.clientWidth,Hh=()=>phone.clientHeight;
+function salvo(k=5){for(let i=0;i<k;i++)setTimeout(()=>burst(W()*(.12+Math.random()*.76),Hh()*(.12+Math.random()*.4),80,1.1),i*260)}
+function sparkle(x,y){burst(x,y,16,.45,0)}
+phone.addEventListener('pointerdown',e=>{if(e.target.closest('#gate,a,input'))return;const r=phone.getBoundingClientRect();sparkle(e.clientX-r.left,e.clientY-r.top)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+/* ---------- audio + gate ---------- */
+const shlok=new Audio('assets/shlok.mp3'),song=new Audio('assets/song.mp3');song.loop=true;song.volume=0;let opened=false,started=false,musOn=true;
+const L=['“વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ','નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા”'];
+function words(dur=11){const el=$('#shl');el.innerHTML='';const all=[];L.forEach((l,li)=>{l.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);all.push(s)});if(!li)el.appendChild(document.createElement('br'))});
+ all.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),800+i*((dur*1000-3200)/all.length)))}
+function openDoors(){if(opened)return;opened=true;
+ try{const f=setInterval(()=>{shlok.volume=Math.max(0,shlok.volume-.12);if(shlok.volume<=.01){clearInterval(f);shlok.pause()}},60)}catch(e){}
+ $('#gate').classList.add('open');setTimeout(()=>$('#gate').remove(),1700);
+ setTimeout(()=>{salvo(5);$$('.pg')[0].classList.add('in');['mus','dots','nx'].forEach(i=>$('#'+i).classList.add('show'))},500);
+ try{song.currentTime=0;const p=song.play();if(p)p.catch(()=>{});let v=0;const f=setInterval(()=>{v=Math.min(.85,v+.03);song.volume=v;if(v>=.85)clearInterval(f)},120)}catch(e){}}
+$('#tap').addEventListener('click',()=>{if(started)return;started=true;['tap','snd','gt'].forEach(i=>$('#'+i).classList.add('hide'));$('#skip').hidden=false;
+ const g=$('#gate'),mw=$('#medw'),dur=Math.max(8,(isFinite(shlok.duration)&&shlok.duration>0?shlok.duration:12.5)-1.3);
+ const dy=g.clientHeight*.5-(g.clientHeight*.30);
+ mw.style.transitionDuration=dur+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>{mw.style.transform=`translate3d(0,${dy}px,0) scale(1.22)`}));
+ words(dur);burst(W()/2,Hh()*.3,70,1.1,0);
+ try{shlok.volume=1;const p=shlok.play();if(p)p.catch(()=>{})}catch(e){}
+ mw.addEventListener('transitionend',e=>{if(e.target===mw&&e.propertyName==='transform'){burst(W()/2,Hh()*.5,90,1.3,0);setTimeout(openDoors,350)}});
+ setTimeout(openDoors,(dur+2.5)*1000)});
+$('#skip').addEventListener('click',openDoors);
+$('#mus').addEventListener('click',()=>{musOn=!musOn;$('#mus').classList.toggle('off',!musOn);if(musOn){song.play().catch(()=>{})}else song.pause()});
+document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)song.pause();else if(musOn)song.play().catch(()=>{})});
+/* ---------- page tracking ---------- */
+const pgs=$$('.pg'),dots=$('#dots');pgs.forEach(()=>dots.appendChild(document.createElement('b')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){const i=pgs.indexOf(e.target);if(opened||i>0)e.target.classList.add('in');$$('b',dots).forEach((b,k)=>b.classList.toggle('on',k==i));$('#nx').classList.toggle('gone',i==pgs.length-1)}}),{root:sc,threshold:[.56]});
+pgs.forEach(p=>io.observe(p));
+$('#nx').addEventListener('click',()=>sc.scrollBy({top:sc.clientHeight,behavior:'smooth'}));
+/* ---------- page 1: heart ---------- */
+$('#hrt-b').addEventListener('click',e=>{const r=phone.getBoundingClientRect(),b=e.currentTarget.getBoundingClientRect();const x=b.left-r.left+b.width/2,y=b.top-r.top+b.height/2;burst(x,y,70,1,1);burst(x,y,50,.7,0);setTimeout(()=>burst(W()*.2,y-120,60,1,2),150);setTimeout(()=>burst(W()*.8,y-120,60,1,3),300);toast('શુભ વિવાહ')});
+/* ---------- page 2: cycle photos ---------- */
+$('#cyc').addEventListener('click',()=>{const im=$$('#cyc img'),i=im.findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');im[(i+1)%im.length].classList.add('on')});
+/* ---------- page 3: events ---------- */
+const DAYS=[{n:'૨૭',w:'બુધવાર',d:'20270127',items:[{t:'લગ્ન વધાવવાનું મુહુર્ત',tm:'સાંજે ૮-૧૫ કલાકે',c:'201500',e:'211500'}]},
+{n:'૨૮',w:'ગુરૂવાર',d:'20270128',items:[{t:'ગણેશ સ્થાપના / મંડપ મુહૂર્ત / ગ્રહશાંતિ',tm:'સવારે ૭-૨૧ થી ૮-૪૪ કલાકે',c:'072100',e:'084400'},{t:'ભોજન સમારંભ',tm:'બપોરે ૧૧-૩૦ કલાકથી આપના આગમન સુધી',pl:'સ્થળ : ભક્ત શ્રી મણીલાલના શ્રી રામદેવપીરના પ્રાંગણમાં',c:'113000',e:'143000'},{t:'હલ્દી',tm:'સાંજે ૦૫-૦૧ કલાકે',c:'170100',e:'190100'}]},
+{n:'૨૯',w:'શુક્રવાર',d:'20270129',items:[{t:'જાન પ્રસ્થાન',tm:'સવારે ૮-૦૦ કલાકે',pl:'ગાંભુ થી નીકળી મુડાણા મુકામે જશે.',c:'080000',e:'090000'},{t:'હસ્ત મેળાપ',tm:'સવારે ૧૦-૦૬ થી ૧૧-૨૬ કલાકે',c:'100600',e:'112600'}]}];
+const ev=$('#ev');DAYS.forEach(d=>{const el=document.createElement('div');el.className='day';el.innerHTML=`<div class="card"><div class="n g">${d.n}</div><div class="w">${d.w} • જાન્યુઆરી ૨૦૨૭</div>${d.items.map(it=>{const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(it.t+' - યુરેશ ખુશ્બુ')+'&dates='+d.d+'T'+it.c+'/'+d.d+'T'+it.e+'&ctz=Asia/Kolkata';return `<div class="it"><b>${it.t}</b><span>${it.tm}</span>${it.pl?`<em>${it.pl}</em>`:''}<a class="cal" href="${u}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg> કેલેન્ડરમાં ઉમેરો</a></div>`}).join('')}</div>`;ev.appendChild(el)});
+const tb=$$('#tabs button');function setTab(i){tb.forEach((b,k)=>b.classList.toggle('on',k==i))}
+tb.forEach((b,i)=>b.addEventListener('click',()=>{ev.scrollTo({left:ev.clientWidth*i,behavior:'smooth'});setTab(i);burst(W()*(.2+i*.3),Hh()*.2,50,.8,i)}));
+ev.addEventListener('scroll',()=>setTab(Math.round(ev.scrollLeft/ev.clientWidth)));
+/* ---------- page 4: stack ---------- */
+const st=$('#stack'),ps=['n7','n2','n9','n6','n8','n3','n5','n4','n1'];const pos=[['50% 34%'],['50% 35%'],['50% 38%'],['50% 40%'],['50% 32%'],['50% 40%'],['50% 35%'],['50% 32%'],['50% 30%']];
+ps.forEach((p,i)=>{const d=document.createElement('div');d.className='sc';d.innerHTML=`<img src="assets/${p}.jpg" alt="" style="object-position:${pos[i][0]}">`;st.appendChild(d)});
+let order=$$('.sc',st);function lay(){order.forEach((d,i)=>{const z=order.length-i;d.style.zIndex=z;const r=(i%2?1:-1)*Math.min(i,3)*2.2;d.style.transform=i>3?`translateY(0) rotate(${r}deg) scale(.88)`:`translateY(${-i*1.2}cqw) rotate(${r}deg) scale(${1-i*.03})`;d.style.opacity=i>3?0:1})}lay();
+st.addEventListener('click',()=>{const top=order[0];top.style.transition='transform .55s ease-in,opacity .4s';top.style.transform='translateX(130%) rotate(24deg)';top.style.opacity=0;sparkle(W()/2,Hh()*.45);setTimeout(()=>{order.push(order.shift());top.style.transition='none';lay();requestAnimationFrame(()=>requestAnimationFrame(()=>top.style.transition=''))},520)});
+/* ---------- page 5: countdown ---------- */
+const TG=new Date('2027-01-29T10:06:00+05:30').getTime();const cd=$('#cd');['દિવસ','કલાક','મિનિટ','સેકન્ડ'].forEach(l=>cd.insertAdjacentHTML('beforeend',`<div class="cdb"><b>૦</b><small>${l}</small></div>`));
+const gn=s=>String(s).replace(/\d/g,d=>'૦૧૨૩૪૫૬૭૮૯'[d]);
+function tickCd(){let s=Math.max(0,Math.floor((TG-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];$$('.cdb b',cd).forEach((b,i)=>b.textContent=gn(i?String(v[i]).padStart(2,'0'):v[i]))}tickCd();setInterval(tickCd,1000);
+$('#boom').addEventListener('click',()=>{salvo(7);toast('શુભ લગ્નોત્સવ')});
+/* ---------- page 6: family ---------- */
+const FAM=[{h:'નિમંત્રક',s:'સ્વ. ઈશ્વરદાસ અમીચંદદાસ પ્રજાપતિ પરિવાર',l:['શ્રી અર્જુનભાઈ ઈશ્વરદાસ ઓઝા','અ.સૌ. કાન્તાબેન અર્જુનભાઈ ઓઝા','શ્રી યોગેશકુમાર અર્જુનભાઈ ઓઝા','સ્વ. રમીલાબેન યોગેશકુમાર ઓઝા','શ્રી રવિન્દ્રભાઈ અર્જુનભાઈ ઓઝા','અ.સૌ. ચેતનાબેન રવિન્દ્રભાઈ ઓઝા','કુમાર મોહિતકુમાર રવિન્દ્રભાઈ ઓઝા','કુમારી આચલબેન રવિન્દ્રભાઈ ઓઝા']},
+{h:'સ્નેહાધીન',l:['સ્વ. માધવલાલ ઈશ્વરદાસ પ્રજાપતિ','સ્વ. હિરાબેન માધવલાલ પ્રજાપતિ','શ્રી મણીલાલ ઈશ્વરદાસ પ્રજાપતિ','સ્વ. મંગુબેન મણીલાલ પ્રજાપતિ','શ્રી સોમાભાઈ માધવલાલ પ્રજાપતિ','શ્રી લાલભાઈ મણીલાલ પ્રજાપતિ','શ્રી સુનિલકુમાર મણીલાલ પ્રજાપતિ','શ્રી કાન્તિભાઈ માધવલાલ પ્રજાપતિ','શ્રી વિષ્ણુભાઈ સોમાભાઈ પ્રજાપતિ','શ્રી જયદીપકુમાર લાલભાઈ પ્રજાપતિ']},
+{h:'દર્શનાભિલાષી',l:['અ.સૌ. ભગવતીબેન સોમાભાઈ પ્રજાપતિ','અ.સૌ. ભાવનાબેન લાલભાઈ પ્રજાપતિ','અ.સૌ. જ્યોત્સનાબેન સુનિલકુમાર પ્રજાપતિ','અ.સૌ. નીતાબેન વિષ્ણુભાઈ પ્રજાપતિ','અ.સૌ. ડીમ્પલબેન જયદીપકુમાર પ્રજાપતિ','શ્રી પિનાકીન સુનિલકુમાર પ્રજાપતિ','શ્રી વેદાન્તકુમાર લાલભાઈ પ્રજાપતિ','કું. પ્રિયાબેન સુનિલકુમાર પ્રજાપતિ']},
+{h:'રૂડું મામેરૂ શોભાવશે',s:'(બબાસણા નિવાસી)',l:['શ્રી હરગોવનદાસ કચરાદાસ પ્રજાપતિ','અ.સૌ. પશીબેન હરગોવનદાસ પ્રજાપતિ','શ્રી વિનોદલાલ હરગોવનદાસ પ્રજાપતિ','અ.સૌ. શીતલબેન વિનોદલાલ પ્રજાપતિ','શુભ અને કાવ્યા']},
+{h:'સંબંધિત ફર્મ',l:['જય બાબારી મંડપ, ગાંભુ','શ્રી ક્ષેત્રપાળ જ્યોતિષ કાર્યાલય, ગાંભુ']}];
+const fam=$('#fam');FAM.forEach((f,i)=>{const d=document.createElement('div');d.className='fm'+(i==0?' o':'');d.innerHTML=`<button type="button">॥ ${f.h} ॥</button><div class="bd">${f.s?`<p class="s">${f.s}</p>`:''}${f.l.map(n=>`<p>${n}</p>`).join('')}</div>`;d.firstChild.addEventListener('click',()=>{const was=d.classList.contains('o');$$('.fm',fam).forEach(x=>x.classList.remove('o'));if(!was){d.classList.add('o');const r=phone.getBoundingClientRect();sparkle(W()/2,d.getBoundingClientRect().top-r.top+20)}});fam.appendChild(d)});
+/* ---------- page 8: contacts ---------- */
+const CON=[['અર્જુનભાઈ','99090 55225','919909055225','૯૯૦૯૦ ૫૫૨૨૫'],['રવિન્દ્રભાઈ','99258 55914','919925855914','૯૯૨૫૮ ૫૫૯૧૪'],['યુરેશભાઈ','74350 11746','917435011746','૭૪૩૫૦ ૧૧૭૪૬']];
+CON.forEach(([n,num,wa,g])=>{const d=document.createElement('div');d.className='ct';d.innerHTML=`<div class="t"><b>${n}</b><span>${g}</span></div><a href="tel:+${wa}" aria-label="કૉલ"><svg class="ic"><use href="#i-ph"/></svg></a><a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>`;$('#cts').appendChild(d)});
+const msg='॥ શુભ વિવાહ ॥\nચિ. યુરેશ & ચિ. ખુશ્બુ\n૨૯-૦૧-૨૦૨૭ (શુક્રવાર)\nઆપ સૌને હાર્દિક નિમંત્રણ.\n';
+$('#wsh').href='https://wa.me/?text='+encodeURIComponent(msg+(()=>{try{return location.href}catch(e){return ''}})());
+$('#cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('લિંક કૉપી થઈ ✓')}catch(e){toast('લિંક સરનામાં પટ્ટીમાંથી કૉપી કરો')}});
+$('#bless').addEventListener('click',()=>{salvo(9);toast('આભાર')});
+</script>
+</body></html>
