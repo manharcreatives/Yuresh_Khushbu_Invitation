@@ -1,3 +1,3 @@
 # Yuresh weds Khushbu — Wedding Invitation
 
-Static export of the invitation site (Next.js). Previous navy version is kept at tag v1-navy-static.
+Static export of the invitation site (Next.js). Previous navy version: commit ae140e1.
